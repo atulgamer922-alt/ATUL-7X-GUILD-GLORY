@@ -1,11 +1,10 @@
 
-name: ATUL 7X APK Build
+name: Build ATUL 7X APK
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -19,12 +18,8 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
 
-      - name: Flutter Version
-        run: flutter --version
-
-      - name: Install Dependencies
+      - name: Install dependencies
         run: flutter pub get
 
       - name: Build APK
